@@ -36,6 +36,15 @@ function pgnviewer_enqueue_assets() {
 }
 add_action('wp_enqueue_scripts', 'pgnviewer_enqueue_assets');
 
+// Keep wptexturize away from the PGN. The shortcode block and the PGN block are rendered
+// before wptexturize runs on the_content, so it would turn the quotes of the PGN tags
+// (e.g. [Event "..."]) into curly quotes, and the viewer could not parse the tags anymore.
+function chess_tempo_no_texturize_tags($tags) {
+    $tags[] = 'ct-pgn-viewer';
+    return $tags;
+}
+add_filter('no_texturize_tags', 'chess_tempo_no_texturize_tags');
+
 // Main shortcode handler for [ctpgn]
 function chess_tempo_viewer_shortcode($attributes, $content = null) {
     $attributes = shortcode_atts(
@@ -81,12 +90,17 @@ function cleanup_pgn($content) {
     // Remove any unwanted HTML tags accidentally injected (e.g., by wpautop)
     $content = wp_strip_all_tags($content);
     // Replace smart quotes (left, right) with standard ASCII quotes
+    // Search and replacement arrays must have the same length, otherwise
+    // str_replace() replaces the surplus search strings with an empty string.
     $smart_quotes = [
         '“', '”', '‘', '’', // Smart quotes
         '&#8220;', '&#8221;', '&#8216;', '&#8217;', // HTML-encoded smart quotes
+        '&#8243;', '&#8242;', // HTML-encoded double / single prime (wptexturize)
     ];
     $standard_quotes = [
-        '"',   '"',   "'",   "'", // Replace all with standard single/double quotes
+        '"', '"', "'", "'",
+        '"', '"', "'", "'",
+        '"', "'",
     ];
     $content = str_replace($smart_quotes, $standard_quotes, $content);
     // Normalize ellipsis
