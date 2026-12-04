@@ -11,7 +11,7 @@ I use the following development environment to develop this (and other) plugins 
 
 * Get the git repository: `git clone https://github.com/mliebelt/ChessTempoViewer.git`.
 * cd into it: `cd ChessTempoViewer`.
-* Ensure that a current version of node is available: `node -v`. Result should be "v20.x.y".
+* Ensure that a current version of node is available: `node -v`. Result should be "v26.x.y".
 * Run `npm install`.
 * Ensure that `wp-env` is installed and available by running `wp-env help`. This should display information to the currently available commands. We are using start and stop
 
