@@ -2,9 +2,9 @@
 Contributors: mliebelt
 Donate link:
 Tags: pgn,chess,chessboard
-Requires at least: 3.0.1
-Tested up to: 5.2.0
-Stable tag: 0.9.6
+Requires at least: 6.0
+Tested up to: 6.8
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,11 @@ Again the finish of a game with the result. See the variations with their syntax
 
 == Changelog ==
 
+= 1.0.0 =
+* Added Gutenberg block "Chess Tempo PGN Viewer" (PGN, FEN, piece set, board size, move list position and style).
+* Fixed shortcode output: the moves were not rendered, and the fen / moveliststyle / pgnfile parameters were not passed on.
+* Updated build tooling (Node 26, current @wordpress/scripts).
+
 = 0.9.6 =
 * Use https to download all external files. This avoids errors when serving the plugin with https.
 
@@ -149,6 +154,9 @@ Again the finish of a game with the result. See the variations with their syntax
 * Missing: pgnFile as alternative to embedding the moves.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+Adds a block editor element and fixes the shortcode output.
 
 = 0.9.6 =
 No upgrade notice necessary.

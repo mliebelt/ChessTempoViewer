@@ -7,9 +7,9 @@
     "node": "^26.0.0"
   },
   "scripts": {
-    "clean": "rimraf dist",
+    "clean": "rimraf dist ChessTempoViewer.zip",
     "build": "wp-scripts build",
-    "zip": "cd dist && zip -r ../ChessTempoViewer.zip .",
+    "zip": "rimraf dist ChessTempoViewer.zip && mkdirp dist/chess-tempo-viewer && cp -r chess-tempo-viewer.php readme.txt build css dist/chess-tempo-viewer/ && cd dist && bsdtar -acf ../ChessTempoViewer.zip chess-tempo-viewer",
     "package": "npm run build && npm run zip",
     "wp-env": "wp-env",
     "start": "wp-env start",
@@ -17,7 +17,7 @@
     "stop": "wp-env stop",
     "destroy": "wp-env destroy"
   },
-  "author": "Your Name",
+  "author": "Markus Liebelt",
   "license": "MIT",
   "devDependencies": {
     "@wordpress/scripts": "^37.2.0",

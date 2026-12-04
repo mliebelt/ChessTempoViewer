@@ -2,11 +2,11 @@
 
 /*
 Plugin Name: Chess Tempo Viewer
-Plugin URI: http://wordpress.org/plugins/chesstempoviewer/
+Plugin URI: https://wordpress.org/plugins/chesstempoviewer/
 Description: Integrates the Chess Tempo Viewer into WordPress
 Version: 1.0.0
 Author: Markus Liebelt
-Author URI: http://profiles.wordpress.org/mliebelt
+Author URI: https://profiles.wordpress.org/mliebelt
 License: GPLv2 or later
 */
 
@@ -48,6 +48,7 @@ function chess_tempo_viewer_shortcode($attributes, $content = null) {
             'movelistposition' => 'right',
             'moveliststyle' => 'indented', // possible: indented/twocolumn
             'pgnfile' => 'false',
+            'fen'         => '',
         ],
         $attributes,
         'ctpgn'
@@ -61,7 +62,7 @@ function chess_tempo_viewer_shortcode($attributes, $content = null) {
 
     // Construct the viewer element
     return sprintf(
-        '<ct-pgn-viewer id="%s" board-pieceStyle="%s" board-size="%s" layout="%s" move-list-position="%s">%s</ct-pgn-viewer>',
+        '<ct-pgn-viewer id="%s" board-pieceStyle="%s" board-size="%s" layout="%s" move-list-position="%s" move-list-moveListStyle="%s" has-url="%s" board-fen="%s">%s</ct-pgn-viewer>',
         esc_attr($attributes['id']),
         esc_attr($attributes['pieceset']),
         esc_attr($attributes['boardsize']),
